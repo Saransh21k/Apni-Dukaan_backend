@@ -3,6 +3,7 @@ package com.apni.dukaan.controller;
 import com.apni.dukaan.dto.request.CategoryRequest;
 import com.apni.dukaan.dto.response.CategoryResponse;
 import com.apni.dukaan.service.CategoryService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,7 +17,7 @@ public class CategoryController {
 
     @PostMapping
     public CategoryResponse createCategory(
-            @RequestBody CategoryRequest request){
+            @Valid @RequestBody CategoryRequest request){
 
         return categoryService.createCategory(request);
     }
@@ -31,7 +32,7 @@ public class CategoryController {
     @PutMapping("/{id}")
     public CategoryResponse updateCategory(
             @PathVariable Long id,
-            @RequestBody CategoryRequest request) {
+            @Valid @RequestBody CategoryRequest request) {
 
         return categoryService.updateCategory(id, request);
     }

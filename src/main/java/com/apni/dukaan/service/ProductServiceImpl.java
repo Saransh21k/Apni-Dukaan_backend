@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -72,14 +73,19 @@ public class ProductServiceImpl implements ProductService {
         return mapToResponse(product);
     }
     @Override
+    @Transactional
     public ProductResponse updateProduct(Long id, ProductRequest request) {
 
-        Product product = productRepository.findById(id)
+        Product product = productRepository.findByIdForUpdate(id)
                 .orElseThrow(() ->
                         new ProductNotFoundException(
                                 "Product not found with id: " + id
                         )
                 );
+
+        if (productRepository.existsByNameAndIdNot(request.getName(), id)) {
+            throw new ProductAlreadyExistsException("Product already exists");
+        }
 
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseThrow(() ->

@@ -3,6 +3,7 @@ package com.apni.dukaan.controller;
 import com.apni.dukaan.dto.request.ProductRequest;
 import com.apni.dukaan.dto.response.ProductResponse;
 import com.apni.dukaan.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,7 +20,7 @@ public class ProductController {
 
     @PostMapping
     public ProductResponse createProduct(
-            @RequestBody ProductRequest request) {
+            @Valid @RequestBody ProductRequest request) {
 
         return productService.createProduct(request);
     }
@@ -41,7 +42,7 @@ public class ProductController {
     @PutMapping("/{id}")
     public ProductResponse updateProduct(
             @PathVariable Long id,
-            @RequestBody ProductRequest request) {
+            @Valid @RequestBody ProductRequest request) {
 
         return productService.updateProduct(id, request);
     }
